@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CipherLab — Kriptografi Klasik</title>
+    <meta name="description"
+        content="Kalkulator enkripsi dan dekripsi algoritma kriptografi klasik: Vigenere, Affine, Playfair, Hill, dan Enigma Cipher." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Background particles -->
+    <div class="bg-particles" id="bgParticles"></div>
+
+    <div class="page-wrapper">
+        <!-- Header -->
+        <header class="site-header">
+            <div class="logo-badge">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="28" height="28" rx="8" fill="url(#logoGrad)" />
+                    <path d="M8 14.5L11.5 18L20 9.5" stroke="white" stroke-width="2.2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#6366f1" />
+                            <stop offset="1" stop-color="#8b5cf6" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">CipherLab</span>
+            </div>
+            <nav class="header-nav">
+                <span class="nav-tag">Kriptografi Klasik</span>
+                <span class="nav-dot"></span>
+                <span class="nav-tag">Tugas Semester Genap 2025/2026</span>
+            </nav>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero">
+            <span class="hero-eyebrow">Kalkulator Enkripsi &amp; Dekripsi</span>
+            <h1 class="hero-title">Implementasi Algoritma<br /><span class="gradient-text">Kriptografi Klasik</span>
+            </h1>
+            <p class="hero-sub">Vigenere · Affine · Playfair · Hill · Enigma</p>
+        </section>
+
+        <!-- Cipher Tabs -->
+        <nav class="cipher-tabs" id="cipherTabs">
+            <button class="tab-btn active" data-cipher="vigenere" id="tab-vigenere">Vigenere</button>
+            <button class="tab-btn" data-cipher="affine" id="tab-affine">Affine</button>
+            <button class="tab-btn" data-cipher="playfair" id="tab-playfair">Playfair</button>
+            <button class="tab-btn" data-cipher="hill" id="tab-hill">Hill</button>
+            <button class="tab-btn" data-cipher="enigma" id="tab-enigma">Enigma</button>
+        </nav>
+
+        <!-- Main Card -->
+        <main class="main-card" id="mainCard">
+
+            <!-- ── VIGENERE ── -->
+            <section class="cipher-panel active" id="panel-vigenere">
+                <div class="panel-header">
+                    <div class="panel-icon vigenere-icon">V</div>
+                    <div>
+                        <h2 class="panel-title">Vigenere Cipher</h2>
+                        <p class="panel-desc">Substitusi polialfabetik menggunakan kata kunci. Setiap huruf digeser
+                            berdasarkan huruf kunci yang berulang.</p>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label class="form-label" for="vig-input">Teks Input</label>
+                        <textarea class="form-textarea" id="vig-input" rows="3"
+                            placeholder="Masukkan teks (hanya huruf A–Z)…"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="vig-key">Kata Kunci</label>
+                        <input class="form-input" id="vig-key" type="text" placeholder="contoh: KUNCI" />
+                        <span class="form-hint">Gunakan huruf alfabet (A–Z)</span>
+                    </div>
+                    <div class="form-group flex-center">
+                        <div class="mode-toggle" id="vig-mode">
+                            <button class="mode-btn active" data-mode="encrypt">&#128274; Enkripsi</button>
+                            <button class="mode-btn" data-mode="decrypt">&#128275; Dekripsi</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="run-btn" id="vig-run" onclick="runVigenere()">Proses</button>
+                <div class="output-box" id="vig-output-wrap">
+                    <label class="form-label">Hasil</label>
+                    <div class="output-text" id="vig-output"></div>
+                    <button class="copy-btn" onclick="copyResult('vig-output')">Salin</button>
+                </div>
+                <div class="info-box">
+                    <strong>Rumus Enkripsi:</strong> C<sub>i</sub> = (P<sub>i</sub> + K<sub>i mod n</sub>) mod 26<br />
+                    <strong>Rumus Dekripsi:</strong> P<sub>i</sub> = (C<sub>i</sub> − K<sub>i mod n</sub> + 26) mod 26
+                </div>
+            </section>
+
+            <!-- ── AFFINE ── -->
+            <section class="cipher-panel" id="panel-affine">
+                <div class="panel-header">
+                    <div class="panel-icon affine-icon">A</div>
+                    <div>
+                        <h2 class="panel-title">Affine Cipher</h2>
+                        <p class="panel-desc">Substitusi berbasis fungsi linear. Setiap huruf dienkripsi menggunakan
+                            rumus ax + b (mod 26).</p>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label class="form-label" for="aff-input">Teks Input</label>
+                        <textarea class="form-textarea" id="aff-input" rows="3"
+                            placeholder="Masukkan teks (hanya huruf A–Z)…"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="aff-a">Nilai a (koprima dengan 26)</label>
+                        <select class="form-input" id="aff-a">
+                            <option value="1">1</option>
+                            <option value="3">3</option>
+                            <option value="5" selected>5</option>
+                            <option value="7">7</option>
+                            <option value="9">9</option>
+                            <option value="11">11</option>
+                            <option value="15">15</option>
+                            <option value="17">17</option>
+                            <option value="19">19</option>
+                            <option value="21">21</option>
+                            <option value="23">23</option>
+                            <option value="25">25</option>
+                        </select>
+                        <span class="form-hint">gcd(a, 26) = 1</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="aff-b">Nilai b (geser)</label>
+                        <input class="form-input" id="aff-b" type="number" min="0" max="25" value="8"
+                            placeholder="0 – 25" />
+                    </div>
+                    <div class="form-group flex-center">
+                        <div class="mode-toggle" id="aff-mode">
+                            <button class="mode-btn active" data-mode="encrypt">&#128274; Enkripsi</button>
+                            <button class="mode-btn" data-mode="decrypt">&#128275; Dekripsi</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="run-btn" id="aff-run" onclick="runAffine()">Proses</button>
+                <div class="output-box" id="aff-output-wrap">
+                    <label class="form-label">Hasil</label>
+                    <div class="output-text" id="aff-output"></div>
+                    <button class="copy-btn" onclick="copyResult('aff-output')">Salin</button>
+                </div>
+                <div class="info-box">
+                    <strong>Rumus Enkripsi:</strong> C = (a·P + b) mod 26<br />
+                    <strong>Rumus Dekripsi:</strong> P = a<sup>−1</sup>(C − b) mod 26
+                </div>
+            </section>
+
+            <!-- ── PLAYFAIR ── -->
+            <section class="cipher-panel" id="panel-playfair">
+                <div class="panel-header">
+                    <div class="panel-icon playfair-icon">P</div>
+                    <div>
+                        <h2 class="panel-title">Playfair Cipher</h2>
+                        <p class="panel-desc">Enkripsi berbasis pasangan huruf (digram) menggunakan matriks 5×5 yang
+                            dibangun dari kata kunci.</p>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label class="form-label" for="pf-input">Teks Input</label>
+                        <textarea class="form-textarea" id="pf-input" rows="3"
+                            placeholder="Masukkan teks (hanya huruf A–Z, J diganti I)…"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="pf-key">Kata Kunci</label>
+                        <input class="form-input" id="pf-key" type="text" placeholder="contoh: MONARCHY" />
+                    </div>
+                    <div class="form-group flex-center">
+                        <div class="mode-toggle" id="pf-mode">
+                            <button class="mode-btn active" data-mode="encrypt">&#128274; Enkripsi</button>
+                            <button class="mode-btn" data-mode="decrypt">&#128275; Dekripsi</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="run-btn" id="pf-run" onclick="runPlayfair()">Proses</button>
+                <!-- Matrix preview -->
+                <div class="matrix-wrap" id="pf-matrix-wrap">
+                    <label class="form-label">Matriks Playfair (5×5)</label>
+                    <div class="pf-matrix" id="pf-matrix"></div>
+                </div>
+                <div class="output-box" id="pf-output-wrap">
+                    <label class="form-label">Hasil</label>
+                    <div class="output-text" id="pf-output"></div>
+                    <button class="copy-btn" onclick="copyResult('pf-output')">Salin</button>
+                </div>
+                <div class="info-box">
+                    Pasangan huruf dienkripsi berdasarkan posisi relatif di matriks 5×5: baris sama → geser kanan, kolom
+                    sama → geser bawah, berbeda → tukar kolom.
+                </div>
+            </section>
+
+            <!-- ── HILL ── -->
+            <section class="cipher-panel" id="panel-hill">
+                <div class="panel-header">
+                    <div class="panel-icon hill-icon">H</div>
+                    <div>
+                        <h2 class="panel-title">Hill Cipher</h2>
+                        <p class="panel-desc">Enkripsi berbasis aljabar linear. Blok huruf dikalikan dengan matriks
+                            kunci mod 26.</p>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label class="form-label" for="hl-input">Teks Input</label>
+                        <textarea class="form-textarea" id="hl-input" rows="3"
+                            placeholder="Masukkan teks (hanya huruf A–Z)…"></textarea>
+                    </div>
+                    <div class="form-group full">
+                        <label class="form-label">Matriks Kunci (2×2) — isi dengan angka 0–25</label>
+                        <div class="hill-matrix-input">
+                            <div class="hill-row">
+                                <input class="form-input hill-cell" id="hl-k00" type="number" value="6" min="0" max="25"
+                                    placeholder="k11" />
+                                <input class="form-input hill-cell" id="hl-k01" type="number" value="24" min="0"
+                                    max="25" placeholder="k12" />
+                            </div>
+                            <div class="hill-row">
+                                <input class="form-input hill-cell" id="hl-k10" type="number" value="1" min="0" max="25"
+                                    placeholder="k21" />
+                                <input class="form-input hill-cell" id="hl-k11" type="number" value="13" min="0"
+                                    max="25" placeholder="k22" />
+                            </div>
+                        </div>
+                        <span class="form-hint">Matriks harus invertibel mod 26 (det ≠ 0 dan gcd(det, 26) = 1)</span>
+                    </div>
+                    <div class="form-group flex-center">
+                        <div class="mode-toggle" id="hl-mode">
+                            <button class="mode-btn active" data-mode="encrypt">&#128274; Enkripsi</button>
+                            <button class="mode-btn" data-mode="decrypt">&#128275; Dekripsi</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="run-btn" id="hl-run" onclick="runHill()">Proses</button>
+                <div class="output-box" id="hl-output-wrap">
+                    <label class="form-label">Hasil</label>
+                    <div class="output-text" id="hl-output"></div>
+                    <button class="copy-btn" onclick="copyResult('hl-output')">Salin</button>
+                </div>
+                <div class="info-box">
+                    <strong>Enkripsi:</strong> C = K · P (mod 26) &nbsp;|&nbsp; <strong>Dekripsi:</strong> P =
+                    K<sup>−1</sup> · C (mod 26)
+                </div>
+            </section>
+
+            <!-- ── ENIGMA ── -->
+            <section class="cipher-panel" id="panel-enigma">
+                <div class="panel-header">
+                    <div class="panel-icon enigma-icon">E</div>
+                    <div>
+                        <h2 class="panel-title">Enigma Cipher</h2>
+                        <p class="panel-desc">Simulasi mesin Enigma Jerman WWII dengan tiga rotor, reflektor, dan
+                            plugboard yang dapat dikonfigurasi.</p>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label class="form-label" for="en-input">Teks Input</label>
+                        <textarea class="form-textarea" id="en-input" rows="3"
+                            placeholder="Masukkan teks (hanya huruf A–Z)…"></textarea>
+                    </div>
+                    <!-- Rotor settings -->
+                    <div class="form-group full">
+                        <label class="form-label">Pengaturan Rotor</label>
+                        <div class="rotor-grid">
+                            <div class="rotor-item">
+                                <label class="rotor-label">Rotor I</label>
+                                <select class="form-input" id="en-r1-type">
+                                    <option value="0">Rotor I</option>
+                                    <option value="1">Rotor II</option>
+                                    <option value="2">Rotor III</option>
+                                </select>
+                                <label class="rotor-label">Posisi Awal</label>
+                                <select class="form-input" id="en-r1-pos">
+                                    <!-- filled by JS -->
+                                </select>
+                            </div>
+                            <div class="rotor-item">
+                                <label class="rotor-label">Rotor II</label>
+                                <select class="form-input" id="en-r2-type">
+                                    <option value="0">Rotor I</option>
+                                    <option value="1" selected>Rotor II</option>
+                                    <option value="2">Rotor III</option>
+                                </select>
+                                <label class="rotor-label">Posisi Awal</label>
+                                <select class="form-input" id="en-r2-pos"></select>
+                            </div>
+                            <div class="rotor-item">
+                                <label class="rotor-label">Rotor III</label>
+                                <select class="form-input" id="en-r3-type">
+                                    <option value="0">Rotor I</option>
+                                    <option value="1">Rotor II</option>
+                                    <option value="2" selected>Rotor III</option>
+                                </select>
+                                <label class="rotor-label">Posisi Awal</label>
+                                <select class="form-input" id="en-r3-pos"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group full">
+                        <label class="form-label" for="en-plugboard">Plugboard (pasangan huruf, contoh: AZ BM
+                            CF)</label>
+                        <input class="form-input" id="en-plugboard" type="text" placeholder="contoh: AZ BM CF DK EX" />
+                        <span class="form-hint">Masukkan pasangan huruf dipisahkan spasi (maks 10 pasang)</span>
+                    </div>
+                </div>
+                <button class="run-btn" id="en-run" onclick="runEnigma()">Proses (Enkripsi = Dekripsi)</button>
+                <div class="output-box" id="en-output-wrap">
+                    <label class="form-label">Hasil</label>
+                    <div class="output-text" id="en-output"></div>
+                    <button class="copy-btn" onclick="copyResult('en-output')">Salin</button>
+                </div>
+                <div class="info-box">
+                    Enigma bersifat <em>simetris</em>: proses enkripsi dan dekripsi identik asalkan pengaturan rotor dan
+                    plugboard sama. Dengan pengaturan berbeda hasilnya berbeda.
+                </div>
+            </section>
+
+        </main><!-- /main-card -->
+
+        <!-- Steps explainer -->
+        <section class="how-section">
+            <h3 class="how-title">Cara Penggunaan</h3>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">01</div>
+                    <h4>Pilih Algoritma</h4>
+                    <p>Klik tab cipher yang ingin digunakan di bagian atas.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">02</div>
+                    <h4>Masukkan Teks &amp; Kunci</h4>
+                    <p>Isi kolom teks dan konfigurasikan parameter kunci yang diperlukan.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">03</div>
+                    <h4>Pilih Mode</h4>
+                    <p>Pilih mode Enkripsi atau Dekripsi sesuai kebutuhan.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">04</div>
+                    <h4>Lihat Hasil</h4>
+                    <p>Klik <strong>Proses</strong> dan hasil akan muncul di kotak output.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <p>CipherLab &copy; 2026 &nbsp;·&nbsp; Implementasi Algoritma Kriptografi Klasik &nbsp;·&nbsp; Semester
+                Genap 2025/2026</p>
+        </footer>
+    </div><!-- /page-wrapper -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>
